@@ -1,4 +1,4 @@
 ### Using Outset
 * [Introduction](Home)
-* [Deployment](Deployment)
-* [Custom Scripts](Customize)
+* [Deploying Outset](Deployment)
+* [Adding Your Custom Scripts](Customize)
