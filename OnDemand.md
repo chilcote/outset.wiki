@@ -21,4 +21,31 @@ You will see a package called `outset-ondemand-{VersionNumber}.pkg` where "Versi
 
 You can use this package in your [AutoDMG](https://github.com/MagerValp/AutoDMG) workflows, or push it out with a management suite such as Munki or Casper.
 
-When you install your scripts with this method, a [postinstall script](https://github.com/chilcote/outset/blob/master/custom-ondemand/scripts/postinstall) will trigger the `on-demand` [launchd jobs](https://github.com/chilcote/outset/wiki/FAQ#what-happens-during-on-demand-jobs). 
+When you install your scripts with this method, a [postinstall script](https://github.com/chilcote/outset/blob/master/custom-ondemand/scripts/postinstall) will trigger the `on-demand` [launchd jobs](https://github.com/chilcote/outset/wiki/FAQ#what-happens-during-on-demand-jobs).
+
+###Usage
+
+Your `on-demand` profile(s) and script(s) will only run in the current user console (GUI) session. If you are using Fast User Switching, `on-demand` scripts will not run in any background user sessions.
+
+`on-demand` scripts will not run if the Mac is at the login window.
+
+At the completion of an `on-demand` run, Outset will delete everything from `/usr/local/outset/on-demand/` so these scripts will _not_ be invoked during any subsequent user logins.
+
+###But What If I Want To...??
+
+If the desired effect is to trigger an `on-demand` script that will immediately be invoked for any currently logged-in user, and you also want it to run as a `login-once` script for any subsequent logins, then you have a few options.
+
+First, you can install the script into both `/usr/local/outset/on-demand/` and `/usr/local/outset/login-once/` and trigger the `on-demand` run with the packaging method above. This will run the script immediately and, the next time anyone logs in, will run the script in the `login-once` context.
+
+However, this presents a certain dilemma: your script will effectively run twice for current user; once now, and once when they login again. This may not be the desired behavior.
+
+To help with this, there is another built-in option to Outset. There are two additional arguments that can be passed:
+
+    /usr/local/outset/outset --login-once
+    /usr/local/outset/outset --login-every
+
+If you create an `on-demand` package using the packaging method above, include your script(s) in the respective `/usr/local/outset/login-once/` or `/usr/local/outset/login-every/` directory, and place a script in `/usr/local/outset/on-demand/` that calls one or both of the above commands, it will loop through and process the scripts in the expected context.
+
+This means, if your script was added to `/usr/local/outset/login-once/` and you run the `--login-once` argument in your [on demand script](https://github.com/chilcote/outset/blob/master/custom-ondemand/pkgroot/usr/local/outset/on-demand/on-demand_example.sh), then Outset will treat it like any other 'login-once' item by processing it and logging it in the preference file so that subsequent logins won't run this script again.
+
+Since `on-demand` scripts run in the context of the currently logged in user, you cannot process `boot-once` or `boot-every` scripts in this way as those require root privileges.
