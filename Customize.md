@@ -17,3 +17,5 @@ After you've added your custom packages, profiles, and scripts, and removed the 
     pkgbuild: Wrote package to ./outset-custom-1.0.0.pkg
 
 You will see a package called `outset-custom-{VersionNumber}.pkg` where "VersionNumber" is what is defined in the Makefile.
+
+You can use this package in your [AutoDMG](https://github.com/MagerValp/AutoDMG) workflows, or push it out with a management suite such as Munki or Casper.
