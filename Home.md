@@ -43,3 +43,7 @@ Outset logs to standard out and to two different log files, depending on the con
 
 	/var/log/outset.log
 	~/Library/Logs/outset.log
+
+Login-once scripts are added to a preference file, so that those scripts won't be run again on subsequent logins:
+
+	~/Library/Preferences/com.github.outset.once.plist
