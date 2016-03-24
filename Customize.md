@@ -1,6 +1,6 @@
 ##Adding Your Custom Scripts
 
-Copy your custom packages, profiles, and scripts to their respective directories in the included `custom-outset` directory, and remove the example scripts.
+Copy your custom packages, profiles, and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
