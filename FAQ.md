@@ -22,7 +22,7 @@ When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which doe
 + Processes and deletes everything in `/usr/local/outset/boot-once/`
 + Loads the loginwindow.
 + Processes everything in `/usr/local/outset/boot-every/`
-+ Creates the Outset preference file does not exist in `/usr/local/outset/share/` if it does not exist.
++ Creates the Outset preference in `/usr/local/outset/share/` if it does not exist.
 
 ###What Happens During Login?
 The `login` LaunchAgent runs any scripts or profiles during user login, and will run either once, or at every subsequent login, depending on the directory in which the files are placed:
