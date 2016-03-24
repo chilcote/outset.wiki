@@ -13,6 +13,6 @@ When Outset is installed, the launchd jobs are automatically invoked. Any existi
 A typical deployment would look like this:
 
 + install the outset release pkg.
-+ install the custom pkg containing your packages, profiles, and scripts.
++ install the [custom pkg](Customize) containing your packages, profiles, and scripts.
 
 Now, when someone boots or logs in to the Mac, Outset will process your custom files.
