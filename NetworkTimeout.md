@@ -6,7 +6,7 @@ Now, this is great for small `boot-once` items, like installing a config file or
 
 Additionally, you may be working in a lab environment where Macs are being restored locally and may not have an active network connection when you are booting them up.
 
-You can change this setting in two ways, either by bundling your own preference file or programmatically editing the existing one. To do the former, edit the [example plist](https://github.com/chilcote/outset/blob/master/support-files/com.chilcote.outset.plist) to include the users you want to ignore, and package this plist to be installed in `/usr/local/outset/share/`.
+You can change this setting in two ways, either by bundling your own preference file or programmatically editing the existing one. To do the former, edit the [example plist](https://github.com/chilcote/outset/blob/master/support-files/com.chilcote.outset.plist) to include the values you wish to set, and package this plist to be installed in `/usr/local/outset/share/`.
 
 If you want to change these values on systems that are already deployed, you can do so programmatically.
 
