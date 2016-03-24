@@ -46,6 +46,6 @@ To help with this, there is another built-in option to Outset. There are two add
 
 If you create an `on-demand` package using the packaging method above, include your script(s) in the respective `/usr/local/outset/login-once/` or `/usr/local/outset/login-every/` directory, and place a script in `/usr/local/outset/on-demand/` that calls one or both of the above commands, it will loop through and process the scripts in the expected context.
 
-This means, if your script was added to `/usr/local/outset/login-once/` and you run the `--login-once` argument in your [on demand script](https://github.com/chilcote/outset/blob/master/custom-ondemand/pkgroot/usr/local/outset/on-demand/on-demand_example.sh), then Outset will treat it like any other 'login-once' item by processing it and logging it in the preference file so that subsequent logins won't run this script again.
+This means, if your script was added to `/usr/local/outset/login-once/` and you run the `--login-once` argument in your [on demand script](https://github.com/chilcote/outset/blob/master/custom-ondemand/pkgroot/usr/local/outset/on-demand/on-demand_example.sh), then Outset will treat it like any other `login-once` item by processing it and logging it in the preference file so that subsequent logins won't run this script again.
 
 Since `on-demand` scripts run in the context of the currently logged in user, you cannot process `boot-once` or `boot-every` scripts in this way as those require root privileges.
