@@ -3,6 +3,6 @@
 * [How Outset Works](FAQ)
 * [Deploying Outset](Deployment)
 * [Adding Your Custom Scripts](Customize)
-* [On Demand Scripts](OnDemand)
+* [Running On Demand Scripts](OnDemand)
 
 ### Community Provided Workflows
