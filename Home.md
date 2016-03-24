@@ -10,7 +10,7 @@ Outset is a script which automatically processes packages, profiles, and scripts
 
 Outset is meant to be triggered by launchd so there is no interactive mode as such. The `--boot` mode is triggered by a LaunchDaemon and therefore will be run as root. The `--login` mode is triggered by a LaunchAgent, so it is running in the context of the user logging in.  
 
-For testing purposes, one could manually invoke the command:
+For testing purposes, one could manually invoke the command, and progress will write to `stdout`:
 
 	sudo /usr/local/bin/outset/outset --boot
 	/usr/local/bin/outset/outset --login
