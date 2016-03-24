@@ -1,6 +1,6 @@
 ##Adding Your Custom Scripts
 
-Use the included `custom-outset` directory to package up your custom packages, profiles, and scripts to be run by Outset. Remove the example scripts, then add your files to the respective directories.
+Copy your custom packages, profiles, and scripts to their respective directories in the included `custom-outset` directory, and remove the example scripts.
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
