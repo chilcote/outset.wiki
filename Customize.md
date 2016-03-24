@@ -4,9 +4,9 @@ Copy your custom packages, profiles, and scripts to their respective directories
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
-###Packaging Your Custom Scripts
+###Package Your Scripts
 
-After you've added your custom files and removed the example scripts, change directories to `custom-outset` and use the included Makefile to package up your files:
+After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-outset` and use the included Makefile to package up your files:
 
     $ cd ./custom-outset
     $ make pkg
