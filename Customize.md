@@ -2,7 +2,7 @@
 
 Use the included `custom-outset` directories to package up your custom packages, profiles, and scripts to be run by Outset. Replace or remove the example scripts in the corresponding directories with your packages, profiles, or scripts.
 
-(image)
+![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
 ###Packaging Your Custom Scripts
 
