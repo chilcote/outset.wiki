@@ -7,8 +7,11 @@ Two parts to it:
 - Place your script to install the profile in `login-once`. 
 
 ####An example pkg you can build:
+
 /payload/Library/Profiles/StudentSystemPrefs.mobileconfig
+
 /payload/usr/local/outset/login-once/StudentSystemPrefs-10.11.1.sh
+    
     #!/bin/sh
     if [[ $USER == "student" ]]; then
         /usr/bin/profiles -IvF "/Library/Profiles/StudentSystemPrefs.mobileconfig"
