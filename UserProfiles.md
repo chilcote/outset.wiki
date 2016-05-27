@@ -3,7 +3,7 @@
 Outset is great for installing user level profiles to specific users.
 
 Two parts to it:
-- Place the .mobileconfig in /Library/Profiles/ 
+- Place the .mobileconfig in /Library/Profiles/  
 - Place your script to install the profile in `login-once`
 
 ####An example pkg you can build:
