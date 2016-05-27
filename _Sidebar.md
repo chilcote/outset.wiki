@@ -9,6 +9,6 @@
 
 ### Community Provided Workflows
 * [Dockutil Login Scripts](Dockutil)
+* [Set Favorite Servers Login Scripts](FavoriteServers)
 * [Admin Remote Control] (AdminRemoteControl)
 * [Logout Scripts](Logout)
-
