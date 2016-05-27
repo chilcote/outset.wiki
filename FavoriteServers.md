@@ -1,4 +1,6 @@
 You can set your favourite servers at first login with Outset for a particular user with this script in the `login-once` folder.
+
+
 *Requires at least macOS 10.11*
 
     #!/bin/bash
