@@ -1,6 +1,6 @@
 ### Admin Remote Control
 
-####The `boot-every` folder is a great way to keep your admin privileges on your managed computers. 
+The `boot-every` folder is a great way to keep your admin privileges on your managed computers with the ARD kickstart and SSH activation running on every boot. Specially for machines where your users have admin privileges.
 
     #!/bin/bash
 
