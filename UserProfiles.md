@@ -1,0 +1,14 @@
+Outset is great for installing user level profiles to specific users.
+
+Place the .mobileconfig in /Library/Profiles/ and place your script to install the profile in `login-once`. 
+
+An example pkg you can build:
+/payload/Library/Profiles/StudentSystemPrefs.mobileconfig
+/payload/usr/local/outset/login-once/StudentSystemPrefs-10.11.1.sh
+    #!/bin/sh
+    if [[ $USER == "student" ]]; then
+        /usr/bin/profiles -IvF "/Library/Profiles/StudentSystemPrefs.mobileconfig"
+    fi
+
+#### Updating this user level profile
+I version these user level outset scripts in their file name if I ever need to update that profile. The login once plist knows it ran StudentSystemPrefs-10.11.1.sh, and not the new StudentSystemPrefs-10.11.2.sh
