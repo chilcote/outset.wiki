@@ -9,7 +9,6 @@ Two parts to it:
 ####An example pkg you can build:
 
 /payload/Library/Profiles/StudentSystemPrefs.mobileconfig
-
 /payload/usr/local/outset/login-once/StudentSystemPrefs-10.11.1.sh
     
     #!/bin/sh
