@@ -9,5 +9,6 @@
 
 ### Community Provided Workflows
 * [Dockutil Login Scripts](Dockutil)
+* [Admin Remote Control] (AdminRemoteControl)
 * [Logout Scripts](Logout)
 
