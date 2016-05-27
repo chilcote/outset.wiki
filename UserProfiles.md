@@ -18,4 +18,4 @@ Two parts to it:
     fi
 
 #### Updating this user level profile
-I version these user level outset scripts in their file name if I ever need to update that profile. The login once plist knows it ran StudentSystemPrefs-10.11.1.sh, and not the new StudentSystemPrefs-10.11.2.sh
+I version these user level outset scripts in their file name so if I ever need to update that profile I can still use it with as login once. The outset plist knows it ran StudentSystemPrefs-10.11.1.sh, and not the new StudentSystemPrefs-10.11.2.sh for example.
