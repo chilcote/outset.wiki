@@ -18,7 +18,7 @@ Two parts to it:
 
 This targets this profile to be installed for **only** the `student` account, other accounts such as `staff` or `admin` won't get this profiles installed when login-once runs as the script will simply exit.
 
-####A pkg you can build targeting every user except `student` and `admin`
+####A pkg you can build targeting **every** user except student and admin:
 
 /payload/Library/Profiles/MailCertificates.mobileconfig  
 /payload/usr/local/outset/login-once/MailCertificates-10.11.1.sh
