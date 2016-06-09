@@ -16,7 +16,7 @@ Two parts to it:
         /usr/bin/profiles -IvF "/Library/Profiles/StudentSystemPrefs.mobileconfig"
     fi
 
-This targets this profile to be installed for *only* the `student` account, other accounts such as `staff` or `admin` won't get this profiles installed when login-once runs as the script will simply exit.
+This targets this profile to be installed for **only** the `student` account, other accounts such as `staff` or `admin` won't get this profiles installed when login-once runs as the script will simply exit.
 
 #### Updating this user level profile
 I version these user level outset scripts in their file name so if I ever need to update that profile I can still use it with as login once. The outset plist knows it ran StudentSystemPrefs-10.11.1.sh, and not the new StudentSystemPrefs-10.11.2.sh for example.
