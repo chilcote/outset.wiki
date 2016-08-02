@@ -2,6 +2,10 @@
 
 Copy your custom packages, profiles, and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
+Make sure any scripts you are adding have the executable bit. You may have to run `chmod +x ./path/to/script.sh` to set this.
+
+Note: The login context runs everything as the user, so you won't be able to install pkgs by putting them in `login-once` or `login-every`. You'll want to use one of the boot contexts for pkgs.
+
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
 ###Package Your Scripts
