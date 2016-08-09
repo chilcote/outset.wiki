@@ -11,8 +11,8 @@ Outset is meant to be triggered by launchd so there is no interactive mode as su
 
 For testing purposes, one could manually invoke the command, and progress will write to `stdout`:
 
-	sudo /usr/local/bin/outset/outset --boot
-	/usr/local/bin/outset/outset --login
+	sudo /usr/local/outset/outset --boot
+	/usr/local/outset/outset --login
 
 ####Logging
 Outset logs to standard out and to two different log files, depending on the context in which the script is being run (root or user):
