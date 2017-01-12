@@ -37,7 +37,7 @@ When the user logs in, launchd will run `/usr/local/outset/outset --login` which
     + Logs the names of all login-once items to `~/Library/Preferences/com.github.outset.once.plist`
     + Processes everything in `/usr/local/outset/login-every/`
 
-###What Happens During On Demand Jobs? 
+###What Happens During On Demand Jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts or profiles from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
 
     /usr/local/outset/on-demand/
@@ -46,3 +46,19 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 
 + Processes everything in `/usr/local/outset/on-demand/`
 + Deletes everything in `/usr/local/outset/on-demand/`
+
+##Removing Outset
+
+If you decide you don't want to use Outset any more, these commands should remove all traces of the tool:
+
+    sudo launchctl unload "/Library/LaunchDaemons/com.github.outset.boot.plist"
+    sudo rm -fv "/Library/LaunchDaemons/com.github.outset.boot.plist"
+    sudo launchctl unload "/Library/LaunchDaemons/com.github.outset.cleanup.plist"
+    sudo rm -fv "/Library/LaunchDaemons/com.github.outset.cleanup.plist"
+    sudo launchctl unload "/Library/LaunchAgents/com.github.outset.login.plist"
+    sudo rm -fv "/Library/LaunchAgents/com.github.outset.login.plist"
+    sudo launchctl unload "/Library/LaunchAgents/com.github.outset.on-demand.plist"
+    sudo rm -fv "/Library/LaunchAgents/com.github.outset.on-demand.plist"
+    sudo rm -rfv /usr/local/outset
+    sudo pkgutil --forget com.github.outset
+
