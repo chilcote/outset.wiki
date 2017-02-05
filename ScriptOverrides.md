@@ -1,39 +1,52 @@
 ##Login-Once Overrides
 
-You may wish to update a `login-once` script from time to time, and you may also want this script to be run again for any users for whom the script has already run. One method to do so is to name the script accordingly (i.e. with a date or version in the name of the script itself), so that the script will be detected as having not been run before. However, unless you remove the previous script, this may pose a problem for future users since you now have two scripts in `login-once` that may have conflicting settings.
+You may wish to update a `login-once` or `login-privileged-once` item from time to time, and you may also want this item to be processed again for any users for whom the item has already been processed. One method to do so is to name the item accordingly (i.e. with a date or version in the name of the item itself), so that the item will be detected as having not been processed before. However, unless you remove the previous item, this may pose a problem for future users since you now have two items present that may have conflicting settings.
 
-As of version 2.0.4, support has been added for overriding `login-once` scripts. This will allow an admin to update a script in place, and then decide if that script be run only for future users on the system, or if it will also be run for current users.
+Support has been added for overriding `login-once` or `login-privileged-once` items. This will allow an admin to update an item in place, and then decide if that item will be processed only for future users on the system, or if it will also be processed for current users.
 
-###Adding Scripts to Override
+###Adding Items to Override
 
-To add a script to override, create a postinstall with the following command to the pkg used to install the script. (One could also do this with a `boot-once` script). You can string as many scripts as you want:
+To add an item to the override array, create a postinstall with the following command to the pkg used to install the item. (One could also do this with a `boot-once` script).
 
-    /usr/local/outset/outset --add-override foo.sh --add-override bar.sh
+Note: If you do not provide a full path, Outset will automatically create the full path to the `login-once` directory, i.e. `/usr/local/outset/login-once/foo.sh`. To override an item in the `login-privileged-once` directory, you must pass the full path of the items.
+
+You can string as many items as you want:
+
+    /usr/local/outset/outset --add-override foo.sh --add-override /usr/local/outset/login-once/bar.mobileconfig --add-override /usr/local/outset/login-privileged-once/baz.pkg
 
 Or, you can add them individually:
 
     /usr/local/outset/outset --add-override foo.sh
-    /usr/local/outset/outset --add-override bar.sh
+    /usr/local/outset/outset --add-override /usr/local/outset/login-once/bar.mobileconfig
+    /usr/local/outset/outset --add-override /usr/local/outset/login-privileged-once/baz.pkg
 
 This will add a key to the preference file that will look similar to this:
 
     <key>override_login_once</key>
     <dict>
-        <key>/usr/local/outset/login-once/bar.sh</key>
+        <key>/usr/local/outset/login-once/bar.mobileconfig</key>
         <date>2016-12-30T22:14:31Z</date>
         <key>/usr/local/outset/login-once/foo.sh</key>
         <date>2016-12-30T22:14:31Z</date>
+        <key>/usr/local/outset/login-privileged-once/baz.pkg</key>
+        <date>2016-12-30T22:14:31Z</date>
     </dict>
 
-When `outset` is invoked at subsequent logins, it will compare the timestamp in the plist to the timestamp in the `com.github.outset.once.plist` plist stored in the user's Preferences directory. If the timestamp in the outset plist is newer, then the script will be run again. If the timestamp is older than what is stored in the user's preference file, then it will be skipped.
+When Outset is invoked at subsequent logins, it will look in the run once plist relative to the context in which it is being run:
+
+    ~/Library/Preferences/com.github.outset.once.plist
+    /usr/local/outset/share/com.github.outset.once.$UID.plist (where $UID is the UID of the console user)
+
+If the item's timestamp in `/usr/local/outset/share/com.chilcote.outset.plist` is newer, then the item will be processed again. If not, it will be skipped.
 
 ###Removing Scripts
 
-To remove a script from the array, create a `boot-once` script that runs Outset with the `--remove-override` argument. You can string as many scripts as you want:
+To remove an item from the overrides array, create a postinstall or `boot-once` script that runs Outset with the `--remove-override` argument. You can string as many scripts as you want:
 
-    /usr/local/outset/outset --remove-override foo.sh --remove-override bar.sh
+    /usr/local/outset/outset --remove-override foo.sh --remove-override /usr/local/outset/login-once/bar.mobileconfig --remove-override /usr/local/outset/login-privileged-once/baz.pkg
 
-Or, you can add them individually:
+Or, you can remove them individually:
 
     /usr/local/outset/outset --remove-override foo.sh
-    /usr/local/outset/outset --remove-override bar.sh
+    /usr/local/outset/outset --remove-override /usr/local/outset/login-once/bar.mobileconfig
+    /usr/local/outset/outset --remove-override /usr/local/outset/login-privileged-once/baz.pkg

@@ -1,9 +1,10 @@
 ##How Outset Works
 
-Outset is controlled by four [launchd plists](https://github.com/chilcote/outset/tree/master/pkgroot/Library):
+Outset is controlled by five [launchd plists](https://github.com/chilcote/outset/tree/master/pkgroot/Library):
 
     /Library/LaunchDaemons/com.github.outset.boot.plist
     /Library/LaunchDaemons/com.github.outset.cleanup.plist
+    /Library/LaunchDaemons/com.github.outset.login-privileged.plist
     /Library/LaunchAgents/com.github.outset.login.plist
     /Library/LaunchAgents/com.github.outset.on-demand.plist
 
@@ -33,9 +34,21 @@ The `login` LaunchAgent runs any scripts or profiles during user login, and will
 When the user logs in, launchd will run `/usr/local/outset/outset --login` which does the following:
 
 + If the user is not in the `ignored_users` array:
-    + Processes everything in `/usr/local/outset/login-once/`
+    + Processes everything in `/usr/local/outset/login-once/` in the user context.
     + Logs the names of all login-once items to `~/Library/Preferences/com.github.outset.once.plist`
-    + Processes everything in `/usr/local/outset/login-every/`
+    + Processes everything in `/usr/local/outset/login-every/` in the user context.
+
+Outset completes the `login` run by checking if there are any packages, profiles, or scripts in the the following directories:
+
+    /usr/local/outset/login-privileged-once/
+    /usr/local/outset/login-privileged-every/
+
+If there are any files defined in these directories, Outset triggers an additional LaunchDaemon to run `/usr/local/outset --login-privileged` as root, which does the following:
+
++ If the user is not in the `ignored_users` array:
+    + Processes everything in `/usr/local/outset/login-privileged-once/` in the root context.
+    + Logs the names of all login-privileged-once items to `/usr/local/outset/share/com.github.outset.once.$UID.plist` where $UID is the UID of the console user.
+    + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ###What Happens During On Demand Jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts or profiles from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):

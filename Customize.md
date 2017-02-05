@@ -4,7 +4,7 @@ Copy your custom packages, profiles, and scripts to their respective working dir
 
 Make sure any scripts you are adding have the executable bit. You may have to run `chmod +x ./path/to/script.sh` to set this.
 
-Note: The login context runs everything as the user, so you won't be able to install pkgs by putting them in `login-once` or `login-every`. You'll want to use one of the boot contexts for pkgs.
+Note: The login context runs as the user, so you won't be able to install pkgs by putting them in `login-once` or `login-every`. If you cannot use the boot contexts for pkgs for any reason, add your packages, profiles, or scripts to the `login-privileged-once` or `login-privileged-every` directories, and they will be processed as root when the user logs in.
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
