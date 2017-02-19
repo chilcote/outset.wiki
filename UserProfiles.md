@@ -25,7 +25,7 @@ This targets this profile to be installed for **only** the `student` account, ot
     
     #!/bin/sh
     if [[ $USER != "admin" ]] && [[ $USER != "student" ]]; then
-        /usr/bin/profiles -IvF "/Library/Profiles/MailCertificates.mobileconfig";
+        /usr/bin/profiles -IvF "/Library/Profiles/MailCertificates.mobileconfig"
     fi
 
 This targets this profile to be installed for **any** user except `student` and `staff`. This is useful for my `staff` machines as many of them are shared and have more than one staff user. This way I can install the MailCertificates.mobileconfig across my staff.
