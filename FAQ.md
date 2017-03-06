@@ -50,6 +50,9 @@ If there are any files defined in these directories, Outset triggers an addition
     + Logs the names of all login-privileged-once items to `/usr/local/outset/share/com.github.outset.once.$UID.plist` where $UID is the UID of the console user.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
+###What Order Do Jobs Run In?
+Alphanumerically, meaning a file starting with 000 will be evaluated before ones that start with 0, after which would be lowercase characters.
+
 ###What Happens During On Demand Jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts or profiles from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
 
