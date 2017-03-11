@@ -8,6 +8,12 @@ Outset is controlled by five [launchd plists](https://github.com/chilcote/outset
     /Library/LaunchAgents/com.github.outset.login.plist
     /Library/LaunchAgents/com.github.outset.on-demand.plist
 
+For each folder of items to process, if a file type is present, it always operates on: 
+
+1. packages, 
+1. then configuration profiles,
+1. and finally scripts. 
+
 ###What Happens During Boot?
 The `boot` LaunchDaemon processes packages, profiles, and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
 
@@ -51,7 +57,7 @@ If there are any files defined in these directories, Outset triggers an addition
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
 ###What Order Do Jobs Run In?
-Alphanumerically, meaning a file starting with 000 will be evaluated before ones that start with 0, after which would be lowercase characters.
+When processing items Outset handles each type (all pkgs, then profiles, then scripts) alphanumerically, meaning a file starting with `000` will be evaluated before one that starts with `0a`, after which would be files like `aaa` that start with lowercase characters, then capitalized files `AAA`.
 
 ###What Happens During On Demand Jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts or profiles from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
