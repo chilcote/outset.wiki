@@ -1,4 +1,4 @@
-##Adding Your Custom Scripts
+## Adding Your Custom Scripts
 
 Copy your custom packages, profiles, and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
@@ -8,7 +8,7 @@ Note: The login context runs as the user, so you won't be able to install pkgs b
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_custom_scripts.png)
 
-###Package Your Scripts
+## Package Your Scripts
 
 After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-outset` and use the included Makefile to package up your files:
 
