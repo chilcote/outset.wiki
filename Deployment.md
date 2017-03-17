@@ -1,4 +1,4 @@
-##Deploying Outset
+## Deploying Outset
 
 Download the [latest release](https://github.com/chilcote/outset/releases), which you can use in your [AutoDMG](https://github.com/MagerValp/AutoDMG) workflows, or push out with a management suite such as Munki or Casper.
 
@@ -6,10 +6,10 @@ Alternatively, if you make customizations to Outset and want to create a forked 
 
 	make pkg
 
-###Caveat
+### Caveat
 When Outset is installed, the launchd jobs are [automatically invoked](https://github.com/chilcote/outset/blob/master/scripts/postinstall). Any existing scripts already installed into their respective working directories will be run in the expected context. Be sure to test your setup thoroughly before deploying Outset to live systems.
 
-###Rollout
+### Rollout
 A typical deployment would look like this:
 
 + install the outset release pkg first, then,
