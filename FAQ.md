@@ -1,4 +1,4 @@
-##How Outset Works
+## How does Outset work?
 
 Outset is controlled by five [launchd plists](https://github.com/chilcote/outset/tree/master/pkgroot/Library):
 
@@ -14,7 +14,7 @@ For each folder of items to process, if a file type is present, it always operat
 1. then configuration profiles,
 1. and finally scripts. 
 
-###What Happens During Boot?
+## What happens during boot?
 The `boot` LaunchDaemon processes packages, profiles, and scripts during the boot sequence, and will either run once, or at every subsequent boot, depending on the directory in which the files are placed:
 
     /usr/local/outset/boot-once/
@@ -31,7 +31,7 @@ When the Mac boots, launchd will run `/usr/local/outset/outset --boot` which doe
 + Processes everything in `/usr/local/outset/boot-every/`
 + Creates the Outset preference in `/usr/local/outset/share/` if it does not exist.
 
-###What Happens During Login?
+## What happens during login?
 The `login` LaunchAgent runs any scripts or profiles during user login, and will run either once, or at every subsequent login, depending on the directory in which the files are placed:
 
     /usr/local/outset/login-once/
@@ -56,10 +56,10 @@ If there are any files defined in these directories, Outset triggers an addition
     + Logs the names of all login-privileged-once items to `/usr/local/outset/share/com.github.outset.once.$UID.plist` where $UID is the UID of the console user.
     + Processes everything in `/usr/local/outset/login-privileged-every/` in the root context.
 
-###What Order Do Jobs Run In?
+## What order do jobs run in?
 When processing items Outset handles each type (all pkgs, then profiles, then scripts) alphanumerically, meaning a file starting with `000` will be evaluated before one that starts with `0a`, after which would be files like `aaa` that start with lowercase characters, then capitalized files `AAA`.
 
-###What Happens During On Demand Jobs?
+## What happens during on-demand jobs?
 The `on-demand` LaunchAgent and `cleanup` LaunchDaemon, respectively, process and remove scripts or profiles from the following directory immediately, in the user context, for any currently logged in user (for those using Fast User Switching, it will only run in the current GUI session, and will not run in any background sessions):
 
     /usr/local/outset/on-demand/
@@ -69,7 +69,7 @@ When on-demand is initiated, launchd will run `/usr/local/outset/outset --on-dem
 + Processes everything in `/usr/local/outset/on-demand/`
 + Deletes everything in `/usr/local/outset/on-demand/`
 
-##Removing Outset
+## How can I remove Outset?
 
 If you decide you don't want to use Outset any more, these commands should remove all traces of the tool:
 
