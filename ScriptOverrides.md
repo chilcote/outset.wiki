@@ -1,10 +1,10 @@
-##Login-Once Overrides
+## Login-Once Overrides
 
 You may wish to update a `login-once` or `login-privileged-once` item from time to time, and you may also want this item to be processed again for any users for whom the item has already been processed. One method to do so is to name the item accordingly (i.e. with a date or version in the name of the item itself), so that the item will be detected as having not been processed before. However, unless you remove the previous item, this may pose a problem for future users since you now have two items present that may have conflicting settings.
 
 Support has been added for overriding `login-once` or `login-privileged-once` items. This will allow an admin to update an item in place, and then decide if that item will be processed only for future users on the system, or if it will also be processed for current users.
 
-###Adding Items to Override
+### Adding Items to Override
 
 To add an item to the override array, create a postinstall with the following command to the pkg used to install the item. (One could also do this with a `boot-once` script).
 
@@ -39,7 +39,7 @@ When Outset is invoked at subsequent logins, it will look in the run once plist 
 
 If the item's timestamp in `/usr/local/outset/share/com.chilcote.outset.plist` is newer, then the item will be processed again. If not, it will be skipped.
 
-###Removing Scripts
+### Removing Scripts
 
 To remove an item from the overrides array, create a postinstall or `boot-once` script that runs Outset with the `--remove-override` argument. You can string as many scripts as you want:
 
