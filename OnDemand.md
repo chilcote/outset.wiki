@@ -1,10 +1,10 @@
-##Running Scripts On Demand
+## Running Scripts On Demand
 
 Copy your custom profiles and scripts to their respective working directories in the included `custom-ondemand` directory, and remove the example scripts.
 
 ![](https://github.com/chilcote/outset/wiki/images/copy_ondemand_scripts.png)
 
-###Package Your Scripts
+### Package Your Scripts
 
 After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-ondemand` and use the included Makefile to package up your files:
 
@@ -23,7 +23,7 @@ You can use this package in your [AutoDMG](https://github.com/MagerValp/AutoDMG)
 
 When you install your scripts with this method, a [postinstall script](https://github.com/chilcote/outset/blob/master/custom-ondemand/scripts/postinstall) will trigger the `on-demand` [launchd jobs](https://github.com/chilcote/outset/wiki/FAQ#what-happens-during-on-demand-jobs).
 
-###Usage
+### Usage
 
 Your `on-demand` profile(s) and script(s) will only run in the current user console (GUI) session. If you are using Fast User Switching, `on-demand` scripts will not run in any background user sessions.
 
@@ -31,7 +31,7 @@ Your `on-demand` profile(s) and script(s) will only run in the current user cons
 
 At the completion of an `on-demand` run, Outset will delete everything from `/usr/local/outset/on-demand/` so these scripts will _not_ be invoked during any subsequent user logins.
 
-###But What If I Want To...??
+### But What If I Want To...??
 
 If the desired effect is to trigger an `on-demand` script that will immediately be invoked for any currently logged-in user, and you also want it to run as a `login-once` script for any subsequent logins, then you have a few options.
 
