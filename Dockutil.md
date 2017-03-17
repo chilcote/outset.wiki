@@ -1,4 +1,4 @@
-###Dockutil
+## Dockutil
 
 One of the more popular uses of Outset is to bundle `login-once` scripts in conjunction with [Dockutil](https://github.com/kcrawford/dockutil), a command line utility for managing the OS X dock at the user level. 
 
