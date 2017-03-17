@@ -1,4 +1,4 @@
-##Network Timeout
+## Network Timeout
 
 By default, during `boot-once` runs, Outset will wait for an active network connection before continuing. It will also disable the loginwindow while `boot-once` packages, profiles, and scripts are being processed. This is to discourage users from logging in and potentially interrupting any jobs you have running.
 
@@ -10,7 +10,7 @@ You can change this setting in two ways, either by bundling your own preference 
 
 If you want to change these values on systems that are already deployed, you can do so programmatically.
 
-###Changing the Network Timeout
+### Changing the Network Timeout
 
 By default, Outset will check every ten seconds for a valid network connection, for a total of 180 seconds (three minutes). If you want to change this value, create a `boot-once` script that runs `defaults` with the desired value. For example, if you want to increase this value to five minutes, use:
 
@@ -35,7 +35,7 @@ This will result in a preference file that will look similar to this:
     </dict>
     </plist>
 
-###Removing the Network Timeout Requirement
+### Removing the Network Timeout Requirement
 
 If you don't want Outset to wait for a valid network connection at all (and you don't want it to suppress the loginwindow process while running scripts) you can change the `wait_for_network` value to `false`.
 
