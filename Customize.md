@@ -10,10 +10,29 @@ Note: The login context runs as the user, so you won't be able to install pkgs b
 
 ## Package Your Scripts
 
-After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-outset` and use the included Makefile to package up your files:
+After you've added your custom packages, profiles, and scripts, and removed the example scripts, change directories to `custom-outset` and open the Makefile in a Text Editor.
 
-    $ cd ./custom-outset
+Edit the top 4 lines to change them from..
+
+PKGTITLE="outset-custom"
+PKGVERSION="1.0.0"
+PKGID=com.github.outset.custom
+PROJECT="outset-custom"
+
+..to your own information:
+
+PKGTITLE="super-scripts"
+PKGVERSION="1.1.0"
+PKGID=com.github.super.scripts
+PROJECT="super-scripts"
+
+Save the Makefile and then use it to package up your files:
+
+    $ cd ./name-of-custom-outset
     $ make pkg
+
+This will then display the following output:
+
     rm -f ./outset*.pkg
     rm -f ./pkgroot/usr/local/outset/*/*.pyc
     pkgbuild --root pkgroot --identifier com.github.outset.custom --version "1.0.0" --ownership recommended ./"outset-custom"-"1.0.0".pkg
