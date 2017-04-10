@@ -14,17 +14,23 @@ After you've added your custom packages, profiles, and scripts, and removed the 
 
 Edit the top 4 lines to change them from..
 
-`PKGTITLE="outset-custom"`
-`PKGVERSION="1.0.0"`
-`PKGID=com.github.outset.custom`
-`PROJECT="outset-custom"`
+PKGTITLE="outset-custom"
+
+PKGVERSION="1.0.0"
+
+PKGID=com.github.outset.custom
+
+PROJECT="outset-custom"
 
 ..to your own information:
 
-`PKGTITLE="super-scripts"`
-`PKGVERSION="1.1.0"`
-`PKGID=com.github.super.scripts`
-`PROJECT="super-scripts"`
+PKGTITLE="super-scripts"
+
+PKGVERSION="1.1.0"
+
+PKGID=com.github.super.scripts
+
+PROJECT="super-scripts"
 
 Save the Makefile and then use it to package up your files:
 
