@@ -39,7 +39,7 @@ To remove a username from the array, create a `boot-once` script that runs Outse
 
     /usr/local/outset/outset --remove-ignored-user FOO --remove-ignored-user BAR
 
-Or, you can add them individually:
+Or, you can remove them individually:
 
     /usr/local/outset/outset --remove-ignored-user FOO
     /usr/local/outset/outset --remove-ignored-user BAR
