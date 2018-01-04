@@ -49,3 +49,12 @@ If you create an `on-demand` package using the packaging method above, include y
 This means, if your script was added to `/usr/local/outset/login-once/` and you run the `--login-once` argument in your [on demand script](https://github.com/chilcote/outset/blob/master/custom-ondemand/pkgroot/usr/local/outset/on-demand/on-demand_example.sh), then Outset will treat it like any other `login-once` item by processing it and logging it in the preference file so that subsequent logins won't run this script again.
 
 Since `on-demand` scripts run in the context of the currently logged in user, you cannot process `boot-once` or `boot-every` scripts in this way as those require root privileges.
+
+## Triggering On-Demand Runs Manually
+One can also trigger On-Demand runs via a touch to a specific file or by using a specific flag. This may be helpful for situations like running an On-Demand script via Apple Remote Desktop. Running an On-Demand script runs as the user.
+* Touch the Watch File via:
+
+`/usr/bin/touch /private/tmp/.com.github.outset.ondemand.launchd`
+* Run the Outset On-Demand Flag:
+`/usr/local/outset/outset --on-demand`
+
