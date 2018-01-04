@@ -56,5 +56,6 @@ One can also trigger On-Demand runs via a touch to a specific file or by using a
 
 `/usr/bin/touch /private/tmp/.com.github.outset.ondemand.launchd`
 * Run the Outset On-Demand Flag:
+
 `/usr/local/outset/outset --on-demand`
 
