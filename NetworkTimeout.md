@@ -16,13 +16,13 @@ By default, Outset will check every ten seconds for a valid network connection, 
 
 For example, if you want to increase this value to five minutes, use:
 
-    defaults write /usr/local/outset/share/com.chilcote.outset.plist network_timeout 300
-    chmod 644 /usr/local/outset/share/com.chilcote.outset.plist
+    /usr/bin/defaults write /usr/local/outset/share/com.chilcote.outset.plist network_timeout 300
+    /bin/chmod 644 /usr/local/outset/share/com.chilcote.outset.plist
 
 If you want to decrease this value to 20 seconds, use:
 
-    defaults write /usr/local/outset/share/com.chilcote.outset.plist network_timeout 20
-    chmod 644 /usr/local/outset/share/com.chilcote.outset.plist
+    /usr/bin/defaults write /usr/local/outset/share/com.chilcote.outset.plist network_timeout 20
+    /bin/chmod 644 /usr/local/outset/share/com.chilcote.outset.plist
 
 This will result in a preference file that will look similar to this:
 
@@ -41,10 +41,10 @@ This will result in a preference file that will look similar to this:
 
 ### Removing the Network Timeout Requirement
 
-If you don't want Outset to wait for a valid network connection at all (and you don't want it to suppress the loginwindow process while running scripts) you can change the `wait_for_network` value to `false`.
+If you don't want Outset to wait for a valid network connection at all (and you don't want it to suppress the loginwindow process while running scripts) you can change the `wait_for_network` value to boolean `false`.
 
-    defaults write /usr/local/outset/share/com.chilcote.outset.plist wait_for_network false
-    chmod 644 /usr/local/outset/share/com.chilcote.outset.plist
+    /usr/bin/defaults write /usr/local/outset/share/com.chilcote.outset.plist wait_for_network -bool false
+    /bin/chmod 644 /usr/local/outset/share/com.chilcote.outset.plist
 
 This will result in a preference file that will look similar to this:
 
