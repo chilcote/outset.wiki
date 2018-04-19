@@ -5,10 +5,10 @@ The `boot-every` folder is a great way to keep your admin privileges on your man
 	#!/bin/bash
 
 	# Turn on Remote Management System Prefs
-	sudo /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users "admin" -privs -all -restart -agent;
+	/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/Resources/kickstart -activate -configure -access -on -users "admin" -privs -all -restart -agent;
 
 	# Turn on Remote Login System Prefs (ssh)
-	sudo /usr/sbin/systemsetup -setremotelogin on;
+	/usr/sbin/systemsetup -setremotelogin on;
 
 	# Turn on Remote Apple Events System Prefs
-	sudo /usr/sbin/systemsetup -setremoteappleevents on;
+	/usr/sbin/systemsetup -setremoteappleevents on;
