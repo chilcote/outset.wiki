@@ -1,4 +1,4 @@
-## Adding Your Custom Scripts
+## Adding Your Custom Items
 
 Copy your custom packages, profiles, and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
