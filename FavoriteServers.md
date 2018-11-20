@@ -1,7 +1,7 @@
 You can set your favourite servers at first login with Outset for a particular user with this script in the `login-once` folder.
 
 
-*only worked with macOS 10.11 or 10.12* -- `sfltool` was deprecated in macOS 10.13 High Sierra.
+*Only worked with macOS 10.11 or 10.12* -- this use of `sfltool` was deprecated in macOS 10.13 High Sierra.
 
     #!/bin/bash
     if [[ $USER == "admin" ]]; then
