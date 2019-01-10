@@ -11,6 +11,5 @@
 ### Community Provided Workflows
 * [Dockutil Login Scripts](Dockutil)
 * [Install User Level Profiles](UserProfiles)
-* [Set Favorite Servers](FavoriteServers)
 * [Keep Admin Remote Control](AdminRemoteControl)
 * [Logout Scripts](Logout)
