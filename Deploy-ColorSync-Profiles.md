@@ -1,4 +1,6 @@
-A `munkipkg` that maintains a consistent ColorSync folder in a local student library with a `login-privileged-every` script
+# Deploy ColorSync Profiles to a user library
+
+An example [munkipkg](https://github.com/munki/munki-pkg) that maintains a consistent ColorSync folder in a local student library with an outset `login-privileged-every` script.
 
 ### Payload
 `/Users/Shared/ColorSyncProfiles/my-awesome-icc-files`
