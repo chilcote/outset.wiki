@@ -33,3 +33,17 @@ chflags hidden /Users/Shared/Bookmarks
 sudo chown root:wheel /usr/local/outset;
 sudo chmod -R 755 /usr/local/outset/login-*
 ```
+
+### Munki install check script
+
+In my munki repo I keep a check to make sure the Bookmarks.plist is in place, if not re-install pkg:
+
+```
+#!/bin/bash
+if [ ! -f /Users/Shared/Bookmarks/student/Bookmarks.plist ]; then
+	# run munki run
+	exit 0
+else
+	exit 1
+fi
+```
