@@ -12,7 +12,7 @@ Additionally, you may be working in a restrictive or specialized (lab) environme
 
 ### Changing the Network Timeout
 
-You can change the previously described 10-second loop "network up?" checks which would last 3 minutes setting by either delivering a file to the disk with the applicable preference keys, or write the applicable keys with utilities like `PlistBuddy` or `defaults`. To do the former, you can use the [example plist](https://github.com/chilcote/outset/blob/master/support-files/com.chilcote.outset.plist) with the values you wish to set, and package this plist to be installed in `/usr/local/outset/share/`.
+You can change the length of the timeout (from 3 minutes of 10-second loops checking for the "network up?" state) by either delivering a file to the disk with the applicable preference keys, or write the applicable keys with utilities like `PlistBuddy` or `defaults`. To do the former, you can use the [example plist](https://github.com/chilcote/outset/blob/master/support-files/com.chilcote.outset.plist) with the values you wish to set, and package this plist to be installed in `/usr/local/outset/share/`.
 
 > If any of the "ignored_users" array, `wait_for_network` boolean `True`, or "override_login_once" dictionaries are populated, the plist will be updated with `network_timeout` reflecting the default 180 second integer value the first time Outset runs. It is not necessary to set the boolean value `<true/>` for the `wait_for_network` key if any of the others are present.
 
