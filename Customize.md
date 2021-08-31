@@ -2,7 +2,7 @@
 
 Copy your custom packages, profiles, and scripts to their respective working directories in the included `custom-outset` directory, and remove the example scripts.
 
-Make sure any scripts you are adding have the executable bit. You may have to run `chmod +x ./path/to/script.sh` to set this.
+Make sure any scripts you are adding have the executable bit. You may have to run `chmod +x ./path/to/script.sh` to set this. The following makefile package building process should ensure your scripts are owned by root (UID 0) when the payload installs them to the disk (specific group membership is not required/checked, but outset does confirm the writable bit is NOT set on your scripts).
 
 Note: The login context runs as the user, so you won't be able to install pkgs by putting them in `login-once` or `login-every`. If you cannot use the boot contexts for pkgs for any reason, add your packages, profiles, or scripts to the `login-privileged-once` or `login-privileged-every` directories, and they will be processed as root when the user logs in.
 
@@ -39,6 +39,6 @@ This will then display the following output:
     pkgbuild: Inferring bundle components from contents of pkgroot
     pkgbuild: Wrote package to ./outset-custom-1.0.0.pkg
 
-You will see a package called `outset-custom-{VersionNumber}.pkg` where "VersionNumber" is what is defined in the Makefile.
+You will see a package called `outset-custom-{VersionNumber}.pkg` where "VersionNumber" is what is defined in the Makefile. 
 
-You can use this package in your [AutoDMG](https://github.com/MagerValp/AutoDMG) workflows, or push it out with a management suite such as Munki or Jamf.
+You can use this package with a management suite such as Munki or Jamf.
