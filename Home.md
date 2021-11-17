@@ -3,7 +3,7 @@
 Outset automatically processes packages, profiles, and scripts during the boot sequence, user logins, or on demand.
 
 ### Requirements
-+ python 2.7+
++ python 3 (the last version that supported python 2 was outset version [2.0.6](https://github.com/chilcote/outset/releases/tag/v2.0.6)) 
 + It's only been tested on 10.9.x and above
 
 ### Overview
