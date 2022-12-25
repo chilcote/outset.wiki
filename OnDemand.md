@@ -19,7 +19,7 @@ After you've added your custom packages, profiles, and scripts, and removed the 
 
 You will see a package called `outset-ondemand-{VersionNumber}.pkg` where "VersionNumber" is what is defined in the Makefile.
 
-You can use this package in your [AutoDMG](https://github.com/MagerValp/AutoDMG) workflows, or push it out with a management suite such as Munki or Casper.
+You can push this package out with a management tool such as Munki or Jamf Pro.
 
 When you install your scripts with this method, a [postinstall script](https://github.com/chilcote/outset/blob/master/custom-ondemand/scripts/postinstall) will trigger the `on-demand` [launchd jobs](https://github.com/chilcote/outset/wiki/FAQ#what-happens-during-on-demand-jobs).
 
